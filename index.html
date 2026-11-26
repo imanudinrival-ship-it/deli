@@ -3,359 +3,1187 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Official Bolodelizia | Premium Makaroni Bolognese</title>
-    
-    <!-- Google Fonts -->
+    <title>Bolodelizia | Premium Makaroni Bolognese</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Supabase JS Client (CDN) -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-        <link rel="stylesheet" href="style.css">
-
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-
-    <!-- Header -->
+    <!-- ========== HEADER ========== -->
     <header>
-        <div class="logo">official_<span>bolodelizia</span></div>
-        <nav>
-            <ul>
-                <li><a href="#home">Beranda</a></li>
-                <li><a href="#about">Tentang</a></li>
-                <li><a href="#product">Menu</a></li>
-            </ul>
-        </nav>
-        <a href="#order" class="btn-nav">Pesan</a>
-        <div class="menu-toggle">☰</div>
+        <div class="header-inner">
+            <a href="#home" class="brand">
+                <div class="brand-mark">
+                    <img src="boz.jpg.jpeg" alt="Logo Bolodelizia">
+                </div>
+                <div class="brand-text">
+                    <span class="brand-top">official</span>
+                    <span class="brand-main">Bolodelizia</span>
+                </div>
+            </a>
+
+            <nav class="desktop-nav">
+                <a href="#home">Beranda</a>
+                <a href="#about">Tentang</a>
+                <a href="#promo">Promo</a>
+                <a href="#location">Lokasi</a>
+                <a href="#testimonials">Ulasan</a>
+                <a href="#order" class="nav-cta">Pesan Sekarang</a>
+            </nav>
+
+            <div class="header-right">
+                <button class="member-btn" id="memberBtn" aria-label="Member">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <span class="member-label" id="memberLabel">Login</span>
+                </button>
+                <button class="cart-icon" id="cartIcon" aria-label="Keranjang">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+                <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
     </header>
 
-    <!-- Hero Section -->
+    <!-- ========== SIDEBAR ========== -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="brand">
+                <div class="brand-mark">
+                    <img src="boz.jpg.jpeg" alt="Logo Bolodelizia">
+                </div>
+                <div class="brand-text">
+                    <span class="brand-top">official</span>
+                    <span class="brand-main">Bolodelizia</span>
+                </div>
+            </div>
+            <button class="sidebar-close" id="sidebarClose" aria-label="Tutup">✕</button>
+        </div>
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="#home" class="sidebar-link">🏠 Beranda</a></li>
+                <li class="has-submenu">
+                    <a href="#about" class="sidebar-link submenu-toggle">ℹ️ Tentang <span class="arrow">▼</span></a>
+                    <ul class="submenu">
+                        <li><a href="#about-product" class="sidebar-link">Tentang Produk</a></li>
+                        <li><a href="#about-mission" class="sidebar-link">Our Mission</a></li>
+                        <li><a href="#about-why" class="sidebar-link">Alasan Memilih Makboz</a></li>
+                        <li><a href="#about-logo" class="sidebar-link">Logo</a></li>
+                        <li><a href="#about-team" class="sidebar-link">Our Team (5 Orang)</a></li>
+                    </ul>
+                </li>
+                <li><a href="#promo" class="sidebar-link">🎉 Promo Event</a></li>
+                <li><a href="#member" class="sidebar-link">💎 Member Setia</a></li>
+                <li><a href="#location" class="sidebar-link">📍 Lokasi</a></li>
+                <li><a href="#testimonials" class="sidebar-link">⭐ Ulasan</a></li>
+                <li><a href="#order" class="sidebar-link">🛍️ Pesan / Keranjang</a></li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">
+            <p>official_bolodelizia</p>
+            <small>Premium Makaroni Bolognese</small>
+        </div>
+    </aside>
+
+    <!-- ========== HERO ========== -->
     <section id="home" class="hero">
-        <div class="hero-content">
-            <h1>Makaroni Bolognese <br><span>Premium</span> Taste</h1>
-            <p>Nikmati sensasi makaroni lembut dengan saus bolognese autentik yang kaya rempah. Camilan kekinian yang bikin nagih.</p>
-            <a href="#order" class="btn-cta">Pesan Sekarang</a>
-        </div>
-    </section>
-
-    <!-- Features -->
-    <section id="about" class="features">
-        <div class="section-title">
-            <h2>Kenapa Kami?</h2>
-            <span></span>
-        </div>
-        <div class="feature-grid">
-            <div class="feature-card">
-                <div class="icon-box">🍝</div>
-                <h3>Bahan Berkualitas</h3>
-                <p>Menggunakan makaroni premium impor dan daging segar pilihan untuk saus bolognese terbaik.</p>
-            </div>
-            <div class="feature-card">
-                <div class="icon-box">🚀</div>
-                <h3>Pengiriman Cepat</h3>
-                <p>Pesan hari ini, kami kirim segera. Pesanan tetap hangat dan fresh sampai di tangan Anda.</p>
-            </div>
-            <div class="feature-card">
-                <div class="icon-box">❤️</div>
-                <h3>Resep Rahasia</h3>
-                <p>Perpaduan bumbu rempah rahasia keluarga yang menciptakan cita rasa otentik Italia.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Product -->
-    <section id="product" class="product">
-        <div class="product-container">
-            <div class="product-img">
-                <!-- Placeholder image for Bolognese Pasta -->
-                <img src="testi.jpeg" alt="Makaroni Bolognese Bolodelizia">
-            </div>
-            <div class="product-info">
-                <h3>Signature Makaroni Bolognese</h3>
-                <p>Makaroni yang dipanggang sempurna dengan lapisan saus daging bolognese yang melimpah dan keju mozzarella lumer. Cocok untuk makan siang, makan malam, atau camilan seru.</p>
-                <br>
-                <div class="ingredients">
-                    <span class="badge">Premium Pasta</span>
-                    <span class="badge">Beef Mince</span>
-                    <span class="badge">Tomato Sauce</span>
-                    <span class="badge">Mozzarella</span>
+        <div class="hero-inner">
+            <div class="hero-text">
+                <span class="hero-badge">★ Sejak 2026 · Bogor</span>
+                <h1>Makaroni Bolognese <span class="script">Premium</span> Taste</h1>
+                <p>Nikmati sensasi makaroni lembut dengan saus bolognese autentik yang kaya rempah. Camilan kekinian yang bikin nagih.</p>
+                <div class="hero-actions">
+                    <a href="#order" class="btn btn-primary">Pesan Sekarang</a>
+                    <a href="#about" class="btn btn-ghost">Kenali Kami</a>
                 </div>
-                <span class="price-tag">Rp 10.000 / porsi</span>
-                <a href="#order" class="btn-cta" style="font-size: 1rem;">Saya Mau Pesan!</a>
+                <div class="hero-stats">
+                    <div><strong>100%</strong><span>Halal</span></div>
+                    <div><strong>Fresh</strong><span>Setiap Hari</span></div>
+                    <div><strong>★ 4.9</strong><span>Rating</span></div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-plate">
+                    <div class="hero-plate-inner">
+                        <img src="chefnu.png" alt="Makaroni Bolognese" style="animation: float 4s ease-in-out infinite;">
+                    </div>
+                </div>
+                <div class="hero-sticker">Chef<br>Makboz</div>
             </div>
         </div>
     </section>
 
-    <!-- Order Form -->
+    <!-- ========== ABOUT ========== -->
+    <section id="about" class="about">
+        <div class="section-head">
+            <span class="eyebrow">Tentang Kami</span>
+            <h2>Cerita di Balik <span class="accent">Bolodelizia</span></h2>
+            <p class="section-sub">Dibuat dengan cinta, disajikan dengan bangga.</p>
+        </div>
+
+        <div id="about-product" class="about-block">
+            <div class="about-icon">🍝</div>
+            <div class="about-content">
+                <h3>Tentang Produk</h3>
+                <p>Bolodelizia menghadirkan Makaroni Bolognese premium dengan bahan impor, daging sapi segar, dan saus rahasia keluarga. Dibuat higienis, halal, dan tanpa pengawet. Setiap porsi dipanggang sempurna dengan keju lumer yang bikin nagih.</p>
+                <div class="about-tags">
+                    <span class="tag">Premium Pasta</span>
+                    <span class="tag">Beef Mince</span>
+                    <span class="tag">Tomato Sauce</span>
+                    <span class="tag">Keju Lumer</span>
+                    <span class="tag">Halal</span>
+                    <span class="tag">Tanpa Pengawet</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ====== BARU: OUR MISSION ====== -->
+        <div id="about-mission" class="about-block">
+            <div class="about-icon">🎯</div>
+            <div class="about-content">
+                <h3>Our Mission</h3>
+                <p>Misi kami adalah menghadirkan camilan premium rasa restoran yang terjangkau untuk semua orang. Kami percaya bahwa makanan lezat tidak harus mahal — cukup dibuat dengan bahan berkualitas, resep autentik, dan cinta pada setiap prosesnya.</p>
+                <div class="mission-list">
+                    <div class="mission-item">
+                        <span class="mission-num">01</span>
+                        <div>
+                            <strong>Kualitas Tanpa Kompromi</strong>
+                            <p>Hanya bahan segar & halal, tanpa pengawet, diproses higienis setiap hari.</p>
+                        </div>
+                    </div>
+                    <div class="mission-item">
+                        <span class="mission-num">02</span>
+                        <div>
+                            <strong>Rasa yang Konsisten</strong>
+                            <p>Setiap porsi melalui standar resep keluarga agar rasa selalu sama enaknya.</p>
+                        </div>
+                    </div>
+                    <div class="mission-item">
+                        <span class="mission-num">03</span>
+                        <div>
+                            <strong>Harga Bersahabat</strong>
+                            <p>Menu premium dengan harga yang ramah kantong pelajar & keluarga.</p>
+                        </div>
+                    </div>
+                    <div class="mission-item">
+                        <span class="mission-num">04</span>
+                        <div>
+                            <strong>Pelayanan Cepat & Ramah</strong>
+                            <p>Pesanan diproses cepat dan dikirim dengan aman, didukung tim yang ramah.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ====== BARU: ALASAN MEMILIH MAKBOZ ====== -->
+        <div id="about-why" class="about-block">
+            <div class="about-icon">💡</div>
+            <div class="about-content">
+                <h3>Kenapa Harus Memilih Makboz?</h3>
+                <p>Bolodelizia (Makboz) bukan sekadar camilan biasa. Ini alasan ribuan pelanggan menjadikan kami pilihan utama:</p>
+                <div class="why-grid">
+                    <div class="why-card">
+                        <span class="why-emoji">🥩</span>
+                        <h4>Daging Sapi Asli</h4>
+                        <p>Menggunakan daging sapi segar pilihan, bukan daging olahan murah.</p>
+                    </div>
+                    <div class="why-card">
+                        <span class="why-emoji">🧀</span>
+                        <h4>Keju Lumer</h4>
+                        <p>Topping keju premium yang lumer sempurna saat dipanggang.</p>
+                    </div>
+                    <div class="why-card">
+                        <span class="why-emoji">🌿</span>
+                        <h4>Tanpa Pengawet & Halal</h4>
+                        <p>Aman dikonsumsi keluarga, 100% halal, tanpa bahan pengawet.</p>
+                    </div>
+                    <div class="why-card">
+                        <span class="why-emoji">🔥</span>
+                        <h4>Fresh Setiap Hari</h4>
+                        <p>Dibuat baru setiap hari — tidak pernah menyimpan stok lama.</p>
+                    </div>
+                    <div class="why-card">
+                        <span class="why-emoji">💰</span>
+                        <h4>Harga Terjangkau</h4>
+                        <p>Mulai Rp 10.000 saja, rasa premium tanpa bikin dompet bolong.</p>
+                    </div>
+                    <div class="why-card">
+                        <span class="why-emoji">💎</span>
+                        <h4>Member Setia Berhadiah</h4>
+                        <p>Kumpulkan poin dan dapatkan potongan harga khusus untuk pelanggan setia.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="about-logo" class="about-block">
+            <div class="about-icon">🎨</div>
+            <div class="about-content">
+                <h3>Logo</h3>
+                <div class="logo-showcase">
+                    <div class="logo-card">
+                        <div class="brand-mark big">
+                            <img src="boz.jpg.jpeg" alt="Logo Bolodelizia">
+                        </div>
+                        <div class="brand-text big">
+                            <span class="brand-top">official</span>
+                            <span class="brand-main">Bolodelizia</span>
+                        </div>
+                    </div>
+                </div>
+                <p>Logo kami melambangkan kehangatan dan kelezatan: warna merah bata (primary) menggambarkan saus bolognese autentik, sedangkan aksen kuning keemasan (accent) melambangkan keju premium. Font <em>Playfair Display</em> yang elegan dipadukan <em>Plus Jakarta Sans</em> yang modern mencerminkan semangat kekinian.</p>
+            </div>
+        </div>
+
+        <div id="about-team" class="about-block">
+            <div class="about-icon">👥</div>
+            <div class="about-content">
+                <h3>Our Team (5 Orang)</h3>
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="team-avatar">👨‍🍳</div>
+                        <h4>Chef Qianu</h4>
+                        <p class="team-role">Head Chef</p>
+                        <p class="team-desc">Bertanggung jawab atas resep dan kualitas rasa.</p>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-avatar">👩‍💼</div>
+                        <h4>Nafissa Zhufaira</h4>
+                        <p class="team-role">Manajer Operasional</p>
+                        <p class="team-desc">Mengatur produksi harian dan pengiriman.</p>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-avatar">👨‍💻</div>
+                        <h4>Rival imanudin</h4>
+                        <p class="team-role">Admin & CS</p>
+                        <p class="team-desc">Melayani pesanan dan pertanyaan pelanggan.</p>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-avatar">👩‍🍳</div>
+                        <h4>Muhammad Julio</h4>
+                        <p class="team-role">Admin Keuangan</p>
+                        <p class="team-desc">Asisten chef dan penjaga standar higienitas.</p>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-avatar">📦</div>
+                        <h4>Radithiya A</h4>
+                        <p class="team-role">Desain & Packing</p>
+                        <p class="team-desc">Memastikan desain dan pesanan sampai aman dan rapi.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PROMO EVENT (BARU) ========== -->
+    <section id="promo" class="promo-section">
+        <div class="section-head light">
+            <span class="eyebrow">Promo Event Spesial</span>
+            <h2 id="promoTitle">Promo Spesial</h2>
+            <p class="section-sub" id="promoSubtitle">Rayakan momen hangat bersama Bolodelizia</p>
+        </div>
+
+        <div class="promo-inner">
+            <div class="promo-banner">
+                <div class="promo-banner-deco" id="promoDeco">🎄</div>
+                <div class="promo-banner-text">
+                    <span class="promo-period" id="promoPeriod">🗓️ Periode Promo</span>
+                    <h3 id="promoBannerTitle">Judul Promo</h3>
+                    <p>Segera datang ke Bolodelizia atau pesan online sebelum promo berakhir!</p>
+                </div>
+            </div>
+
+            <div class="promo-cards" id="promoCards">
+                <!-- Kartu promo di-generate otomatis oleh JavaScript -->
+            </div>
+
+            <div class="promo-cta">
+                <a href="#order" class="btn btn-primary">Klaim Promo Sekarang</a>
+                <a href="#member" class="btn btn-ghost-light">Jadi Member & Hemat Lebih</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== MEMBER SETIA (BARU) ========== -->
+    <section id="member" class="member-section">
+        <div class="section-head">
+            <span class="eyebrow">Loyalty Program</span>
+            <h2>Jadi <span class="accent">Pelanggan Setia Makboz</span></h2>
+            <p class="section-sub">Login, kumpulkan poin, dan nikmati potongan harga khusus untuk setiap pesanan!</p>
+        </div>
+
+        <div class="member-layout">
+            <!-- FORM LOGIN / DAFTAR -->
+            <div class="member-card" id="memberAuthCard">
+                <div class="member-tabs">
+                    <button class="member-tab active" data-tab="login">Masuk</button>
+                    <button class="member-tab" data-tab="register">Daftar</button>
+                </div>
+
+                <!-- Form Login -->
+                <form id="loginForm" class="member-form">
+                    <h3>Selamat Datang Kembali 👋</h3>
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" placeholder="nama@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Masuk</button>
+                    <p class="member-note">Belum punya akun? <a href="#" class="switch-to-register">Daftar sekarang</a></p>
+                </form>
+
+                <!-- Form Register -->
+                <form id="registerForm" class="member-form" style="display:none;">
+                    <h3>Daftar Member Setia 💎</h3>
+                    <div class="form-group">
+                        <label for="regName">Nama Lengkap</label>
+                        <input type="text" id="regName" placeholder="Nama Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPhone">No. WhatsApp</label>
+                        <input type="tel" id="regPhone" placeholder="08123456789" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail">Email</label>
+                        <input type="email" id="regEmail" placeholder="nama@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <input type="password" id="regPassword" placeholder="Min. 6 karakter" minlength="6" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Daftar Member</button>
+                    <p class="member-note">Sudah punya akun? <a href="#" class="switch-to-login">Masuk di sini</a></p>
+                </form>
+            </div>
+
+            <!-- DASHBOARD MEMBER (tampil setelah login) -->
+            <div class="member-card member-dashboard" id="memberDashboard" style="display:none;">
+                <div class="member-profile">
+                    <div class="member-avatar" id="memberAvatar">👤</div>
+                    <div>
+                        <h3 id="memberNameDisplay">Nama Member</h3>
+                        <span class="member-code" id="memberCodeDisplay">KODE: MKZ-000000</span>
+                    </div>
+                </div>
+
+                <div class="member-stats">
+                    <div class="member-stat">
+                        <span class="stat-emoji">💎</span>
+                        <strong id="memberPoints">0</strong>
+                        <small>Poin</small>
+                    </div>
+                    <div class="member-stat">
+                        <span class="stat-emoji">🛒</span>
+                        <strong id="memberOrders">0</strong>
+                        <small>Pesanan</small>
+                    </div>
+                    <div class="member-stat">
+                        <span class="stat-emoji">🎁</span>
+                        <strong id="memberDiscount">0%</strong>
+                        <small>Diskon Khusus</small>
+                    </div>
+                </div>
+
+                <div class="member-benefits">
+                    <h4>Keuntungan Member:</h4>
+                    <ul>
+                        <li>✅ Kumpulkan 1 poin setiap Rp 1.000 belanja</li>
+                        <li>✅ Diskon khusus hingga 10% untuk pesanan berikutnya</li>
+                        <li>✅ Tunjukkan kode member ke penjual untuk klaim</li>
+                        <li>✅ Promo event eksklusif khusus member setia</li>
+                    </ul>
+                </div>
+
+                <div class="member-actions">
+                    <button id="showCodeBtn" class="btn btn-primary">Tampilkan Kode Member</button>
+                    <button id="logoutBtn" class="btn btn-ghost">Logout</button>
+                </div>
+
+                <!-- Kode member besar untuk ditunjukkan ke penjual -->
+                <div id="memberCodeBig" class="member-code-big" style="display:none;">
+                    <p>Tunjukkan kode ini ke penjual:</p>
+                    <div class="code-box" id="memberCodeBox">MKZ-000000</div>
+                    <small>Kode ini digunakan untuk klaim poin & diskon khusus.</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== LOCATION ========== -->
+    <section id="location" class="location">
+        <div class="section-head">
+            <span class="eyebrow">Kunjungi Kami</span>
+            <h2>Lokasi & Jam Buka</h2>
+        </div>
+        <div class="location-grid">
+            <div class="location-info">
+                <div class="info-item">
+                    <span class="info-icon">📍</span>
+                    <div>
+                        <h4>Alamat</h4>
+                        <p>Jalan Letjen Ibrahim Adjie, 16117 Bogor, Indonesia</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">🕐</span>
+                    <div>
+                        <h4>Jam Buka</h4>
+                        <p>Senin – Jumat: 09.00 – 20.00<br>Sabtu – Minggu: 10.00 – 21.00</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">📞</span>
+                    <div>
+                        <h4>Kontak</h4>
+                        <p>0895-1625-5143 (WhatsApp)</p>
+                    </div>
+                </div>
+                <a href="https://wa.me/6289516255143?text=Halo%20Admin%20Bolodelizia,%20saya%20mau%20tanya%20lokasi" target="_blank" rel="noopener" class="btn btn-wa">💬 Tanya via WhatsApp</a>
+            </div>
+            <div class="location-map">
+                <iframe src="https://www.google.com/maps?q=SMK+Infokom+Bogor,+Jl.+Letjen+Ibrahim+Adjie+No.+178,+Sindang+Barang,+Bogor&output=embed" width="100%" height="100%" style="border:0; display:block;" allowfullscreen loading="lazy" title="Lokasi Bolodelizia"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TESTIMONIALS ========== -->
+    <section id="testimonials" class="testimonials">
+        <div class="section-head">
+            <span class="eyebrow">Ulasan Pengunjung</span>
+            <h2>Apa Kata Mereka?</h2>
+            <p class="section-sub">Berikan rating dan komentar Anda, atau balas ulasan orang lain!</p>
+        </div>
+
+        <div class="review-form-container">
+            <h3>✍️ Tulis Ulasan</h3>
+            <div class="review-form">
+                <input type="text" id="reviewName" placeholder="Nama Anda" maxlength="30">
+                <div class="star-input" id="starInput">
+                    <span data-value="1">☆</span>
+                    <span data-value="2">☆</span>
+                    <span data-value="3">☆</span>
+                    <span data-value="4">☆</span>
+                    <span data-value="5">☆</span>
+                </div>
+                <textarea id="reviewComment" rows="3" placeholder="Tulis komentar Anda..." maxlength="300"></textarea>
+                <button id="submitReview" class="btn btn-primary">Kirim Ulasan</button>
+            </div>
+        </div>
+
+        <div id="reviewList" class="review-list"></div>
+    </section>
+
+    <!-- ========== ORDER ========== -->
     <section id="order" class="order-section">
-        <div class="section-title">
-            <h2>Formulir Pemesanan</h2>
-            <span></span>
-            <p style="margin-top:15px; color: var(--gray);">Isi data di bawah, pesanan otomatis tercatat & terkirim ke WA Admin.</p>
+        <div class="section-head">
+            <span class="eyebrow">Pesan Sekarang</span>
+            <h2>Menu & Checkout</h2>
         </div>
-        
-        <div class="form-container">
-            <form id="orderForm">
-                <div class="form-group">
-                    <label for="name">Nama Lengkap</label>
-                    <input type="text" id="name" placeholder="Contoh: Budi Santoso" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="whatsapp">Nomor WhatsApp</label>
-                    <input type="tel" id="whatsapp" placeholder="Contoh: 08123456789" required>
-                </div>
 
-                <div class="form-group">
-                    <label for="address">Alamat Pengiriman</label>
-                    <textarea id="address" rows="3" placeholder="Jl. Mawar No. 10, Jakarta..." required></textarea>
+        <div class="product-grid">
+            <div class="product-card" data-id="makaroni">
+                <div class="product-img">
+                    <img src="maknyus.png" alt="Makaroni Bolognese">
+                    <span class="product-badge">Signature</span>
                 </div>
-
-                <div class="form-group">
-                    <label for="quantity">Jumlah Porsi</label>
-                    <input type="number" id="quantity" min="1" value="1" required>
+                <div class="product-body">
+                    <h3>Makaroni Bolognese</h3>
+                    <p class="product-desc">Makaroni lembut + saus bolognese autentik + keju premium.</p>
+                    <div class="product-footer">
+                        <span class="product-price">Rp 10.000</span>
+                        <button class="btn-add" data-name="Makaroni Bolognese" data-price="10000">+ Tambah</button>
+                    </div>
                 </div>
+            </div>
 
-                <div class="form-group">
-                    <label for="notes">Catatan Tambahan (Opsional)</label>
-                    <textarea id="notes" rows="2" placeholder="Contoh: Pedas, jangan pakai bawang, dll."></textarea>
+            <div class="product-card" data-id="air-putih">
+                <div class="product-img">
+                    <img src="lemi.jpg" alt="Air Putih">
+                    <span class="product-badge drink">Minuman</span>
                 </div>
+                <div class="product-body">
+                    <h3>Air Putih</h3>
+                    <p class="product-desc">Air Putih dengan es batu, cocok menemani makaroni pedas.</p>
+                    <div class="product-footer">
+                        <span class="product-price">Rp 5.000</span>
+                        <button class="btn-add" data-name="Air Putih" data-price="5000">+ Tambah</button>
+                    </div>
+                </div>
+            </div>
 
+            <div class="product-card" data-id="susu-hangat">
+                <div class="product-img">
+                    <img src="susu.jpg" alt="Susu Hangat">
+                    <span class="product-badge drink">Minuman</span>
+                </div>
+                <div class="product-body">
+                    <h3>Susu Hangat</h3>
+                    <p class="product-desc">Susu hangat yang harum, pilihan favorit pelanggan.</p>
+                    <div class="product-footer">
+                        <span class="product-price">Rp 5.000</span>
+                        <button class="btn-add" data-name="Susu Hangat" data-price="5000">+ Tambah</button>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-                <div class="payment-box">
-                    <h3>💳 Metode Pembayaran</h3>
-                    <div class="payment-options">
-                        <label class="payment-option active">
-                            <input type="radio" name="payment" value="QRIS" checked>
-                            <span class="payment-logo">▦</span>
-                            <strong>QRIS</strong>
-                        </label>
-                        <label class="payment-option">
-                            <input type="radio" name="payment" value="DANA">
-                            <span class="payment-logo">💙</span>
-                            <strong>DANA</strong>
-                        </label>
-                        <label class="payment-option">
-                            <input type="radio" name="payment" value="GoPay">
-                            <span class="payment-logo">💚</span>
-                            <strong>GoPay</strong>
-                        </label>
+        <div class="order-layout">
+            <div class="cart-panel">
+                <h3>🛒 Keranjang Belanja</h3>
+                <div class="member-price-tag" id="memberPriceTag" style="display:none;">💎 Harga member aktif — diskon khusus diterapkan</div>
+                <div id="cartItems" class="cart-items">
+                    <p class="empty-cart">Keranjang masih kosong.</p>
+                </div>
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <strong id="cartTotal">Rp 0</strong>
+                </div>
+                <button id="checkoutBtn" class="btn btn-primary btn-block" disabled>Lanjut ke Checkout</button>
+            </div>
+
+            <div id="checkoutSection" class="checkout-section" style="display:none;">
+                <h3>📋 Form Checkout</h3>
+                <form id="checkoutForm">
+                    <div class="form-group">
+                        <label for="coName">Nama Pembeli *</label>
+                        <input type="text" id="coName" placeholder="Nama lengkap" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="coPhone">No. HP / WhatsApp *</label>
+                        <input type="tel" id="coPhone" placeholder="08123456789" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="coAddress">Alamat Lengkap *</label>
+                        <textarea id="coAddress" rows="3" placeholder="Jl. ..." required></textarea>
                     </div>
 
-                    <div class="total-box">
-                        <span>Total Pembayaran</span>
-                        <strong id="totalPrice">Rp 35.000</strong>
+                    <div class="form-group">
+                        <label>Tambahan (Opsional)</label>
+                        <div class="addon-grid">
+                            <label class="addon-item">
+                                <input type="checkbox" class="addon-check" data-name="Saos Extra" data-price="2000">
+                                <span class="addon-box">
+                                    <span class="addon-emoji">🥫</span>
+                                    <span class="addon-label">Saos Extra</span>
+                                    <span class="addon-price">+Rp 2.000</span>
+                                </span>
+                            </label>
+                            <label class="addon-item">
+                                <input type="checkbox" class="addon-check" data-name="Keju Premium" data-price="3000">
+                                <span class="addon-box">
+                                    <span class="addon-emoji">🧀</span>
+                                    <span class="addon-label">Keju Premium</span>
+                                    <span class="addon-price">+Rp 3.000</span>
+                                </span>
+                            </label>
+                            <label class="addon-item">
+                                <input type="checkbox" class="addon-check" data-name="Kornet Sapi" data-price="4000">
+                                <span class="addon-box">
+                                    <span class="addon-emoji">🥩</span>
+                                    <span class="addon-label">Kornet Sapi</span>
+                                    <span class="addon-price">+Rp 4.000</span>
+                                </span>
+                            </label>
+                        </div>
                     </div>
 
-                    <div id="qrisArea">
-                        <strong>QRIS Pembayaran</strong>
-                        <p style="font-size:.85rem;">Nominal mengikuti total pesanan.</p>
-                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=QRIS-BOLODELIZIA-DEMO" alt="QRIS Bolodelizia">
-                        <div><strong id="qrisAmount">Rp 10.000</strong></div>
-                        <small>QR di atas adalah contoh/demo. Untuk pembayaran nyata, hubungkan ke payment gateway QRIS.</small>
+                    <div class="form-group">
+                        <label>Metode Pembayaran *</label>
+                        <div class="payment-options">
+                            <label class="payment-option active"><input type="radio" name="payment" value="Transfer Bank" checked> 🏦 Transfer Bank</label>
+                            <label class="payment-option"><input type="radio" name="payment" value="GoPay"> 💚 GoPay</label>
+                            <label class="payment-option"><input type="radio" name="payment" value="DANA"> 💙 DANA</label>
+                            <label class="payment-option"><input type="radio" name="payment" value="QRIS"> ▦ QRIS</label>
+                            <label class="payment-option"><input type="radio" name="payment" value="COD"> 🚚 COD</label>
+                        </div>
                     </div>
 
-                    <div class="ewallet-instruction" id="ewalletInstruction">
-                        E-wallet dipilih. Saat sistem pembayaran asli sudah terhubung, nominal pembayaran akan otomatis mengikuti total pesanan.
+                    <div class="checkout-total">
+                        <span>Total Pembayaran:</span>
+                        <strong id="checkoutTotal">Rp 0</strong>
                     </div>
-                    <p class="payment-note">Harga otomatis berubah sesuai jumlah porsi yang dipilih.</p>
-                </div>
-
-                <button type="submit" class="btn-submit" id="submitBtn">Kirim Pesanan</button>
-            </form>
+                    <div class="checkout-actions">
+                        <button type="button" id="cancelCheckout" class="btn btn-ghost">Batal</button>
+                        <button type="submit" class="btn btn-primary">Pesan & Bayar</button>
+                    </div>
+                    <p class="payment-note">Pesanan akan diteruskan ke Admin via WhatsApp setelah pembayaran dikonfirmasi.</p>
+                </form>
+            </div>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="footer-logo">official_<span>bolodelizia</span></div>
-        <div class="social-links">
-            <a href="#">Instagram</a>
-            <a href="#">TikTok</a>
-            <a href="#">Facebook</a>
+    <!-- ========== PAYMENT MODAL ========== -->
+    <div id="paymentModal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 id="modalTitle">Pembayaran</h3>
+            <p id="modalInstruction">Silakan selesaikan pembayaran Anda.</p>
+            <div id="modalPaymentContent" class="modal-payment-content"></div>
+            <div class="modal-actions">
+                <button id="confirmPaymentBtn" class="btn btn-wa btn-block">✅ Saya Sudah Bayar</button>
+                <button id="closeModalBtn" class="btn btn-ghost btn-block">Batal</button>
+            </div>
         </div>
-        <p style="color: var(--gray); font-size: 0.8rem;">&copy; 2023 Bolodelizia. All rights reserved.</p>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <div class="footer-inner">
+            <div class="brand">
+                <div class="brand-mark">
+                    <img src="boz.jpg.jpeg" alt="Logo Bolodelizia">
+                </div>
+                <div class="brand-text">
+                    <span class="brand-top">official</span>
+                    <span class="brand-main">Bolodelizia</span>
+                </div>
+            </div>
+            <p class="footer-tagline">Premium Makaroni Bolognese · Bogor</p>
+
+            <div class="social-links">
+                <a href="https://www.instagram.com/makbozzkuu_?bqrl=MTl0aHA3ZG4zc2ZzNQ==" target="_blank" rel="noopener">Instagram</a>
+                <span>·</span>
+                <a href="https://www.tiktok.com/@username_anda" target="_blank" rel="noopener">TikTok</a>
+            </div>
+
+            <p class="footer-copy">&copy; 2026 Bolodelizia. All rights reserved.</p>
+        </div>
     </footer>
 
-    <!-- Notification Toast -->
     <div id="notification">Pesanan berhasil dikirim!</div>
 
     <script>
-        // --- KONFIGURASI SUPABASE & WHATSAPP ---
-        
-        // GANTI DENGAN URL DAN KEY DARI DASHBOARD SUPABASE ANDA
-        const SUPABASE_URL = 'YOUR_SUPABASE_URL'; 
+        /* ============================================================
+           KONFIGURASI PROMO EVENT — EDIT DI SINI SETIAP EVENT BESAR
+           ============================================================ */
+        const PROMO_CONFIG = {
+            aktif: true,  // true = tampil, false = sembunyikan section promo
+            judul: 'Promo Spesial Natal & Tahun Baru 2026',
+            subjudul: 'Rayakan momen hangat bersama Bolodelizia',
+            periode: '20 Desember 2026 – 5 Januari 2027',
+            deco: '🎄',  // emoji dekorasi banner (bisa diganti 🎆, 🎃, 🕌, dll)
+            items: [
+                { emoji: '🎄', nama: 'Paket Natal Hemat', detail: 'Beli 2 Makaroni Bolognese + 1 Air Putih', harga: 'Rp 23.000', hargaAsli: 'Rp 25.000' },
+                { emoji: '🎆', nama: 'Paket Tahun Baru', detail: 'Beli 3 Makaroni Bolognese + 2 Minuman + Foto sama chef', harga: 'Rp 42.500', hargaAsli: 'Rp 45.000' },
+                { emoji: '🎁', nama: 'Gratis Saos Extra', detail: 'Untuk member setia makboz, min. belanja Rp 20.000', harga: 'GRATIS', hargaAsli: '' }
+            ]
+        };
+
+        const ADMIN_WA = '6289516255143';
+        const PAYMENT_DATA = {
+            'Transfer Bank': { type: 'bank', bank: 'BCA', accNo: '1234567890', accName: 'Bolodelizia Official' },
+            'GoPay': { type: 'ewallet', provider: 'GoPay', phone: '0895-1625-5143', name: 'Bolodelizia' },
+            'DANA': { type: 'ewallet', provider: 'DANA', phone: '0895-1625-5143', name: 'Bolodelizia' },
+            'QRIS': { type: 'qris', image: 'qris.jpg.jpeg' }
+        };
+        const SUPABASE_URL = 'YOUR_SUPABASE_URL';
         const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
-        
-        // GANTI DENGAN NOMOR WA ADMIN (Format: 628...)
-        const ADMIN_WA = '6281234567890'; 
-
-        // Inisialisasi Supabase
-        let supabase;
-        
+        let supabaseClient = null;
         try {
-            if (SUPABASE_URL === 'YOUR_SUPABASE_URL' || !SUPABASE_URL) {
-                console.warn('Supabase belum dikonfigurasi. Mode Demo (hanya WhatsApp).');
-            } else {
-                supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+            if (SUPABASE_URL !== 'YOUR_SUPABASE_URL' && SUPABASE_URL && window.supabase) {
+                supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
             }
-        } catch (error) {
-            console.error('Gagal inisialisasi Supabase:', error);
-        }
+        } catch (e) { console.warn('Supabase error:', e); }
 
-        // --- LOGIKA FORMULIR ---
-
-        const orderForm = document.getElementById('orderForm');
-        const submitBtn = document.getElementById('submitBtn');
-        const notification = document.getElementById('notification');
-
-        const UNIT_PRICE = 35000;
-        const quantityInput = document.getElementById('quantity');
-        const totalPrice = document.getElementById('totalPrice');
-        const qrisAmount = document.getElementById('qrisAmount');
-        const qrisArea = document.getElementById('qrisArea');
-        const ewalletInstruction = document.getElementById('ewalletInstruction');
-        const paymentOptions = document.querySelectorAll('.payment-option');
-
-        function formatRupiah(value) {
-            return 'Rp ' + Number(value).toLocaleString('id-ID');
-        }
-
-        function updateTotal() {
-            const qty = Math.max(1, parseInt(quantityInput.value) || 1);
-            quantityInput.value = qty;
-            const total = UNIT_PRICE * qty;
-            totalPrice.innerText = formatRupiah(total);
-            qrisAmount.innerText = formatRupiah(total);
-        }
-
-        quantityInput.addEventListener('input', updateTotal);
-
-        paymentOptions.forEach(option => {
-            option.addEventListener('click', () => {
-                paymentOptions.forEach(item => item.classList.remove('active'));
-                option.classList.add('active');
-
-                const method = option.querySelector('input').value;
-                if (method === 'QRIS') {
-                    qrisArea.classList.add('show');
-                    ewalletInstruction.classList.remove('show');
-                } else {
-                    qrisArea.classList.remove('show');
-                    ewalletInstruction.classList.add('show');
+        // SIDEBAR
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebarClose = document.getElementById('sidebarClose');
+        function openSidebar() { sidebar.classList.add('open'); sidebarOverlay.classList.add('show'); document.body.style.overflow = 'hidden'; }
+        function closeSidebar() { sidebar.classList.remove('open'); sidebarOverlay.classList.remove('show'); document.body.style.overflow = ''; }
+        menuToggle.addEventListener('click', openSidebar);
+        sidebarClose.addEventListener('click', closeSidebar);
+        sidebarOverlay.addEventListener('click', closeSidebar);
+        document.querySelector('.submenu-toggle').addEventListener('click', function(e) { e.preventDefault(); this.parentElement.classList.toggle('open'); });
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href && href.startsWith('#')) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) { closeSidebar(); setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 300); }
                 }
             });
         });
 
-        updateTotal();
+        // CART
+        let cart = [];
+        let selectedAddons = [];
+        const cartItemsEl = document.getElementById('cartItems');
+        const cartTotalEl = document.getElementById('cartTotal');
+        const cartBadge = document.getElementById('cartBadge');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        const checkoutSection = document.getElementById('checkoutSection');
+        const checkoutTotal = document.getElementById('checkoutTotal');
+        const paymentModal = document.getElementById('paymentModal');
+        const modalPaymentContent = document.getElementById('modalPaymentContent');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalInstruction = document.getElementById('modalInstruction');
+        let currentPaymentMethod = '';
 
-        orderForm.addEventListener('submit', async function(e) {
-            e.preventDefault();
+        function formatRupiah(n) { return 'Rp ' + Number(n).toLocaleString('id-ID'); }
+        function getAddonsTotal() { return selectedAddons.reduce((s, a) => s + a.price, 0); }
 
-            const name = document.getElementById('name').value.trim();
-            const whatsapp = document.getElementById('whatsapp').value.trim();
-            const address = document.getElementById('address').value.trim();
-            const quantity = Math.max(1, parseInt(quantityInput.value) || 1);
-            const notes = document.getElementById('notes').value.trim();
-            const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
-            const total = UNIT_PRICE * quantity;
-
-            submitBtn.innerText = 'Memproses...';
-            submitBtn.disabled = true;
-
-            if (supabase) {
-                try {
-                    const { data, error } = await supabase
-                        .from('orders')
-                        .insert([{
-                            customer_name: name,
-                            whatsapp_number: whatsapp,
-                            address: address,
-                            quantity: quantity,
-                            notes: notes
-                        }]);
-
-                    if (error) throw error;
-                    console.log('Data saved to Supabase:', data);
-                } catch (error) {
-                    console.error('Error saving to Supabase:', error);
-                    alert('Data server gagal disimpan, tetapi pesanan tetap dilanjutkan ke WhatsApp.');
-                }
+        function renderCart() {
+            if (cart.length === 0) {
+                cartItemsEl.innerHTML = '<p class="empty-cart">Keranjang masih kosong.</p>';
+                cartTotalEl.textContent = 'Rp 0';
+                cartBadge.textContent = '0';
+                checkoutBtn.disabled = true;
+                checkoutSection.style.display = 'none';
+                return;
             }
-
-            const text = `Halo Admin Bolodelizia, saya mau pesan:%0A%0A` +
-                         `👤 Nama: ${encodeURIComponent(name)}%0A` +
-                         `📞 WA: ${encodeURIComponent(whatsapp)}%0A` +
-                         `📍 Alamat: ${encodeURIComponent(address)}%0A` +
-                         `🍝 Pesanan: Makaroni Bolognese x${quantity}%0A` +
-                         `💰 Harga: ${encodeURIComponent(formatRupiah(total))}%0A` +
-                         `💳 Pembayaran: ${encodeURIComponent(paymentMethod)}%0A` +
-                         `📝 Catatan: ${encodeURIComponent(notes || '-')}%0A%0A` +
-                         `Mohon diproses ya! Terima kasih.`;
-
-            const waLink = `https://wa.me/${ADMIN_WA}?text=${text}`;
-
-            showNotification(`Total ${formatRupiah(total)} • Mengalihkan ke WhatsApp...`);
-
-            setTimeout(() => {
-                window.open(waLink, '_blank');
-                orderForm.reset();
-                updateTotal();
-
-                paymentOptions.forEach(item => item.classList.remove('active'));
-                document.querySelector('.payment-option').classList.add('active');
-                qrisArea.classList.add('show');
-                ewalletInstruction.classList.remove('show');
-
-                submitBtn.innerText = 'Kirim Pesanan';
-                submitBtn.disabled = false;
-            }, 1200);
-        });
-
-        function showNotification(message) {
-            notification.innerText = message;
-            notification.classList.add('show');
-            setTimeout(() => {
-                notification.classList.remove('show');
-            }, 3000);
+            let html = '';
+            let total = 0;
+            cart.forEach((item, i) => {
+                const subtotal = item.price * item.qty;
+                total += subtotal;
+                html += `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <strong>${item.name}</strong>
+                            <small>${formatRupiah(item.price)} × ${item.qty}</small>
+                        </div>
+                        <div class="cart-item-actions">
+                            <span>${formatRupiah(subtotal)}</span>
+                            <button class="cart-remove" data-index="${i}" aria-label="Hapus">✕</button>
+                        </div>
+                    </div>`;
+            });
+            cartItemsEl.innerHTML = html;
+            cartTotalEl.textContent = formatRupiah(total);
+            cartBadge.textContent = cart.reduce((s, i) => s + i.qty, 0);
+            checkoutBtn.disabled = false;
+            updateCheckoutTotal();
+            document.querySelectorAll('.cart-remove').forEach(btn => {
+                btn.addEventListener('click', () => { cart.splice(+btn.dataset.index, 1); renderCart(); });
+            });
         }
 
+        function updateCheckoutTotal() {
+            const itemsTotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+            checkoutTotal.textContent = formatRupiah(itemsTotal + getAddonsTotal());
+        }
 
-        // --- INTERAKSI UI SEDERHANA ---
-        
-        // Smooth scrolling untuk link navigasi
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
+        document.querySelectorAll('.btn-add').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const name = this.dataset.name;
+                const price = parseInt(this.dataset.price);
+                const existing = cart.find(i => i.name === name);
+                if (existing) existing.qty += 1;
+                else cart.push({ id: Date.now() + Math.random(), name, price, qty: 1 });
+                renderCart();
+                showNotification(`${name} ditambahkan!`);
+            });
+        });
+
+        document.getElementById('cartIcon').addEventListener('click', () => {
+            document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // CHECKOUT
+        checkoutBtn.addEventListener('click', () => {
+            if (cart.length === 0) return;
+            checkoutSection.style.display = 'block';
+            updateCheckoutTotal();
+            checkoutSection.scrollIntoView({ behavior: 'smooth' });
+        });
+        document.getElementById('cancelCheckout').addEventListener('click', () => { checkoutSection.style.display = 'none'; });
+
+        document.querySelectorAll('.payment-option').forEach(opt => {
+            opt.addEventListener('click', function() {
+                document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('active'));
+                this.classList.add('active');
+                this.querySelector('input').checked = true;
+            });
+        });
+
+        document.querySelectorAll('.addon-check').forEach(chk => {
+            chk.addEventListener('change', function() {
+                const name = this.dataset.name;
+                const price = parseInt(this.dataset.price);
+                if (this.checked) {
+                    if (!selectedAddons.find(a => a.name === name)) selectedAddons.push({ name, price });
+                } else {
+                    selectedAddons = selectedAddons.filter(a => a.name !== name);
+                }
+                updateCheckoutTotal();
+            });
+        });
+
+        document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('coName').value.trim();
+            const phone = document.getElementById('coPhone').value.trim();
+            const address = document.getElementById('coAddress').value.trim();
+            const payment = document.querySelector('input[name="payment"]:checked').value;
+            if (!name || !phone || !address) { showNotification('Mohon lengkapi data diri.'); return; }
+            if (payment === 'COD') {
+                sendOrderToWA(name, phone, address, payment);
+            } else {
+                currentPaymentMethod = payment;
+                showPaymentModal(payment);
+            }
+        });
+
+        function showPaymentModal(paymentMethod) {
+            const data = PAYMENT_DATA[paymentMethod];
+            let contentHtml = '';
+            if (data.type === 'qris') {
+                modalTitle.textContent = 'Pembayaran via QRIS';
+                modalInstruction.textContent = 'Scan kode QRIS di bawah ini menggunakan aplikasi e-wallet atau mobile banking Anda.';
+                contentHtml = `<div class="qris-frame"><img src="${data.image}" alt="QRIS"></div>`;
+            } else if (data.type === 'bank') {
+                modalTitle.textContent = 'Transfer Bank';
+                modalInstruction.textContent = 'Silakan transfer sesuai total pembayaran ke rekening berikut:';
+                contentHtml = `<div class="pay-detail">
+                    <p class="pay-label">Bank</p><p class="pay-value">${data.bank}</p>
+                    <p class="pay-label">Nomor Rekening</p><p class="pay-value accent">${data.accNo}</p>
+                    <p class="pay-label">Atas Nama</p><p class="pay-value">${data.accName}</p>
+                </div>`;
+            } else if (data.type === 'ewallet') {
+                modalTitle.textContent = `Pembayaran via ${data.provider}`;
+                modalInstruction.textContent = `Silakan transfer ke nomor ${data.provider} berikut:`;
+                contentHtml = `<div class="pay-detail center">
+                    <p class="pay-label">Nomor Tujuan (${data.provider})</p>
+                    <p class="pay-value accent big">${data.phone}</p>
+                    <p class="pay-label">Atas Nama</p><p class="pay-value">${data.name}</p>
+                </div>`;
+            }
+            modalPaymentContent.innerHTML = contentHtml;
+            paymentModal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        document.getElementById('closeModalBtn').addEventListener('click', () => {
+            paymentModal.classList.remove('show');
+            document.body.style.overflow = '';
+        });
+
+        document.getElementById('confirmPaymentBtn').addEventListener('click', () => {
+            const name = document.getElementById('coName').value.trim();
+            const phone = document.getElementById('coPhone').value.trim();
+            const address = document.getElementById('coAddress').value.trim();
+            paymentModal.classList.remove('show');
+            document.body.style.overflow = '';
+            sendOrderToWA(name, phone, address, currentPaymentMethod);
+        });
+
+        async function sendOrderToWA(name, phone, address, payment) {
+            const itemsTotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+            const total = itemsTotal + getAddonsTotal();
+            let itemsText = cart.map(i => `- ${i.name} x${i.qty} = ${formatRupiah(i.price * i.qty)}`).join('\n');
+            let addonText = selectedAddons.length ? selectedAddons.map(a => `- ${a.name} = ${formatRupiah(a.price)}`).join('\n') : '-';
+            let memberText = currentMember ? `\n💎 Member: ${currentMember.name} (${currentMember.code}) | Poin: ${currentMember.points}` : '';
+            const message =
+                `Halo Admin Bolodelizia, saya mau pesan:\n\n` +
+                `👤 Nama: ${name}\n` +
+                `📞 HP: ${phone}\n` +
+                `📍 Alamat: ${address}\n` +
+                memberText + `\n\n` +
+                `🛒 Pesanan:\n${itemsText}\n\n` +
+                `➕ Tambahan:\n${addonText}\n\n` +
+                `💰 Total: ${formatRupiah(total)}\n` +
+                `💳 Pembayaran: ${payment}\n\n` +
+                `Saya sudah melakukan pembayaran. Mohon diproses ya. Terima kasih!`;
+            if (supabaseClient) {
+                try {
+                    await supabaseClient.from('orders').insert([{
+                        customer_name: name, whatsapp_number: phone, address: address,
+                        quantity: cart.reduce((s, i) => s + i.qty, 0),
+                        notes: `Payment: ${payment} | Items: ${itemsText} | Addons: ${addonText} | Member: ${currentMember ? currentMember.code : '-'}`
+                    }]);
+                } catch (err) { console.warn('Supabase:', err); }
+            }
+            showNotification('Membuka WhatsApp...');
+            window.location.href = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(message)}`;
+            setTimeout(() => {
+                cart = []; selectedAddons = [];
+                document.querySelectorAll('.addon-check').forEach(c => c.checked = false);
+                renderCart();
+                checkoutSection.style.display = 'none';
+                document.getElementById('checkoutForm').reset();
+            }, 1500);
+        }
+
+        // REVIEWS
+        let reviews = [
+            { id: 1, name: 'Fajar T.', rating: 5, comment: 'Makaroni bolognese-nya juara! Sausnya kental, dagingnya berasa, dan kejunya lumer banget.', date: '2026-11-01', replies: [{ name: 'Admin', text: 'Terima kasih Kak Fajar! Ditunggu orderan berikutnya 😊', isAdmin: true }] },
+            { id: 2, name: 'Intan K.', rating: 5, comment: 'Tekstur makaroninya pas, nggak lembek. Rasa bolognese-nya autentik banget!', date: '2026-11-05', replies: [] },
+            { id: 3, name: 'Yoga P.', rating: 4, comment: 'Rasanya konsisten dan pengirimannya selalu tepat waktu. Recommended!', date: '2026-11-10', replies: [] }
+        ];
+        let selectedRating = 0;
+        const starInput = document.getElementById('starInput');
+        const reviewListEl = document.getElementById('reviewList');
+        starInput.querySelectorAll('span').forEach(star => {
+            star.addEventListener('click', function() {
+                selectedRating = +this.dataset.value;
+                starInput.querySelectorAll('span').forEach(s => {
+                    s.textContent = +s.dataset.value <= selectedRating ? '★' : '☆';
+                    s.classList.toggle('active', +s.dataset.value <= selectedRating);
                 });
             });
+            star.addEventListener('mouseenter', function() {
+                const val = +this.dataset.value;
+                starInput.querySelectorAll('span').forEach(s => { s.textContent = +s.dataset.value <= val ? '★' : '☆'; });
+            });
+        });
+        starInput.addEventListener('mouseleave', function() {
+            starInput.querySelectorAll('span').forEach(s => { s.textContent = +s.dataset.value <= selectedRating ? '★' : '☆'; });
         });
 
-        // Mobile menu toggle
-        const menuToggle = document.querySelector('.menu-toggle');
-        const nav = document.querySelector('nav ul');
-
-        menuToggle.addEventListener('click', () => {
-            if (nav.style.display === 'flex') {
-                nav.style.display = 'none';
-            } else {
-                nav.style.display = 'flex';
-                nav.style.flexDirection = 'column';
-                nav.style.position = 'absolute';
-                nav.style.top = '70px';
-                nav.style.left = '0';
-                nav.style.width = '100%';
-                nav.style.background = 'var(--dark-surface)';
-                nav.style.padding = '20px';
-                nav.style.textAlign = 'center';
+        function renderReviews() {
+            if (reviews.length === 0) {
+                reviewListEl.innerHTML = '<p style="text-align:center; color:var(--muted);">Belum ada ulasan.</p>';
+                return;
             }
+            let html = '';
+            reviews.forEach(r => {
+                const stars = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
+                let repliesHtml = '';
+                r.replies.forEach(rep => {
+                    repliesHtml += `<div class="reply ${rep.isAdmin ? 'admin-reply' : ''}"><strong>${rep.name}${rep.isAdmin ? ' 👑' : ''}:</strong> ${rep.text}</div>`;
+                });
+                html += `
+                    <div class="review-card" data-id="${r.id}">
+                        <div class="review-header">
+                            <strong>${r.name}</strong>
+                            <span class="review-stars">${stars}</span>
+                        </div>
+                        <p class="review-text">${r.comment}</p>
+                        <small class="review-date">${r.date}</small>
+                        <div class="replies">${repliesHtml}</div>
+                        <button class="btn-reply" data-id="${r.id}">💬 Balas</button>
+                        <div class="reply-form" id="replyForm-${r.id}" style="display:none;">
+                            <input type="text" placeholder="Nama Anda" class="reply-name" maxlength="30">
+                            <textarea placeholder="Tulis balasan..." class="reply-text-input" rows="2" maxlength="200"></textarea>
+                            <button class="btn-send-reply" data-id="${r.id}">Kirim</button>
+                        </div>
+                    </div>`;
+            });
+            reviewListEl.innerHTML = html;
+            document.querySelectorAll('.btn-reply').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const form = document.getElementById(`replyForm-${this.dataset.id}`);
+                    form.style.display = form.style.display === 'none' ? 'block' : 'none';
+                });
+            });
+            document.querySelectorAll('.btn-send-reply').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = +this.dataset.id;
+                    const form = this.closest('.reply-form');
+                    const name = form.querySelector('.reply-name').value.trim() || 'Anonim';
+                    const text = form.querySelector('.reply-text-input').value.trim();
+                    if (!text) return;
+                    const review = reviews.find(r => r.id === id);
+                    if (review) {
+                        review.replies.push({ name, text, isAdmin: name.toLowerCase() === 'admin' });
+                        renderReviews();
+                    }
+                });
+            });
+        }
+
+        document.getElementById('submitReview').addEventListener('click', function() {
+            const name = document.getElementById('reviewName').value.trim();
+            const comment = document.getElementById('reviewComment').value.trim();
+            if (!name || !comment || selectedRating === 0) { showNotification('Isi nama, rating (bintang), dan komentar.'); return; }
+            reviews.unshift({ id: Date.now(), name, rating: selectedRating, comment, date: new Date().toISOString().slice(0, 10), replies: [] });
+            document.getElementById('reviewName').value = '';
+            document.getElementById('reviewComment').value = '';
+            selectedRating = 0;
+            starInput.querySelectorAll('span').forEach(s => { s.textContent = '☆'; s.classList.remove('active'); });
+            renderReviews();
+            showNotification('Ulasan berhasil dikirim!');
         });
+        renderReviews();
+
+        function showNotification(msg) {
+            const n = document.getElementById('notification');
+            n.textContent = msg;
+            n.classList.add('show');
+            setTimeout(() => n.classList.remove('show'), 3000);
+        }
+        renderCart();
+
+        /* ============================================================
+           RENDER PROMO EVENT DARI PROMO_CONFIG
+           ============================================================ */
+        function renderPromo() {
+            const section = document.getElementById('promo');
+            if (!PROMO_CONFIG.aktif) { section.style.display = 'none'; return; }
+            document.getElementById('promoTitle').textContent = PROMO_CONFIG.judul;
+            document.getElementById('promoSubtitle').textContent = PROMO_CONFIG.subjudul;
+            document.getElementById('promoPeriod').textContent = '🗓️ ' + PROMO_CONFIG.periode;
+            document.getElementById('promoBannerTitle').textContent = PROMO_CONFIG.judul;
+            document.getElementById('promoDeco').textContent = PROMO_CONFIG.deco || '🎉';
+            const cardsEl = document.getElementById('promoCards');
+            cardsEl.innerHTML = PROMO_CONFIG.items.map(item => `
+                <div class="promo-card">
+                    <div class="promo-emoji">${item.emoji}</div>
+                    <h4>${item.nama}</h4>
+                    <p class="promo-detail">${item.detail}</p>
+                    <div class="promo-price">
+                        ${item.hargaAsli ? `<s>${item.hargaAsli}</s>` : ''}
+                        <strong>${item.harga}</strong>
+                    </div>
+                </div>
+            `).join('');
+        }
+        renderPromo();
+
+        /* ============================================================
+           LOGIN / DAFTAR MEMBER SETIA MAKBOZ
+           ============================================================ */
+        let currentMember = null;
+        const memberAuthCard = document.getElementById('memberAuthCard');
+        const memberDashboard = document.getElementById('memberDashboard');
+        const memberBtn = document.getElementById('memberBtn');
+        const memberLabel = document.getElementById('memberLabel');
+
+        function generateMemberCode() {
+            const n = Math.floor(100000 + Math.random() * 900000);
+            return 'MKZ-' + n;
+        }
+
+        function calculateDiscount(points) {
+            if (points >= 500) return 10;
+            if (points >= 200) return 5;
+            if (points >= 50) return 2;
+            return 0;
+        }
+
+        function saveMember(member) {
+            if (member) localStorage.setItem('bolodelizia_member', JSON.stringify(member));
+            else localStorage.removeItem('bolodelizia_member');
+        }
+
+        function loadMember() {
+            try {
+                const saved = localStorage.getItem('bolodelizia_member');
+                if (saved) currentMember = JSON.parse(saved);
+            } catch (e) {}
+        }
+
+        function updateMemberUI() {
+            if (currentMember) {
+                memberAuthCard.style.display = 'none';
+                memberDashboard.style.display = 'block';
+                document.getElementById('memberNameDisplay').textContent = currentMember.name;
+                document.getElementById('memberCodeDisplay').textContent = 'KODE: ' + currentMember.code;
+                document.getElementById('memberAvatar').textContent = currentMember.name.charAt(0).toUpperCase();
+                document.getElementById('memberPoints').textContent = currentMember.points;
+                document.getElementById('memberOrders').textContent = currentMember.orders;
+                const disc = calculateDiscount(currentMember.points);
+                document.getElementById('memberDiscount').textContent = disc + '%';
+                document.getElementById('memberCodeBox').textContent = currentMember.code;
+                memberLabel.textContent = currentMember.name.split(' ')[0];
+                document.getElementById('memberPriceTag').style.display = 'block';
+            } else {
+                memberAuthCard.style.display = 'block';
+                memberDashboard.style.display = 'none';
+                memberLabel.textContent = 'Login';
+                document.getElementById('memberPriceTag').style.display = 'none';
+            }
+        }
+
+        // Tab login/register
+        document.querySelectorAll('.member-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.member-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                const target = this.dataset.tab;
+                document.getElementById('loginForm').style.display = target === 'login' ? 'block' : 'none';
+                document.getElementById('registerForm').style.display = target === 'register' ? 'block' : 'none';
+            });
+        });
+        document.querySelector('.switch-to-register')?.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelector('.member-tab[data-tab="register"]').click();
+        });
+        document.querySelector('.switch-to-login')?.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelector('.member-tab[data-tab="login"]').click();
+        });
+
+        // Daftar
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('regName').value.trim();
+            const phone = document.getElementById('regPhone').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value;
+            if (!name || !phone || !email || !password) { showNotification('Lengkapi semua data.'); return; }
+
+            const members = JSON.parse(localStorage.getItem('bolodelizia_members_db') || '[]');
+            if (members.find(m => m.email.toLowerCase() === email.toLowerCase())) {
+                showNotification('Email sudah terdaftar, silakan login.');
+                return;
+            }
+            const newMember = {
+                name, phone, email, password,
+                code: generateMemberCode(),
+                points: 0,
+                orders: 0,
+                joined: new Date().toISOString().slice(0, 10)
+            };
+            members.push(newMember);
+            localStorage.setItem('bolodelizia_members_db', JSON.stringify(members));
+            currentMember = newMember;
+            saveMember(currentMember);
+            updateMemberUI();
+            showNotification('Pendaftaran berhasil! Selamat datang, member baru 💎');
+            this.reset();
+        });
+
+        // Login
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const members = JSON.parse(localStorage.getItem('bolodelizia_members_db') || '[]');
+            const found = members.find(m => m.email.toLowerCase() === email.toLowerCase() && m.password === password);
+            if (!found) { showNotification('Email atau password salah.'); return; }
+            currentMember = found;
+            saveMember(currentMember);
+            updateMemberUI();
+            showNotification('Login berhasil! Selamat datang kembali 👋');
+            this.reset();
+        });
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            currentMember = null;
+            saveMember(null);
+            updateMemberUI();
+            showNotification('Anda telah logout.');
+        });
+
+        // Tombol header member
+        memberBtn.addEventListener('click', function() {
+            document.getElementById('member').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Tampilkan kode besar
+        document.getElementById('showCodeBtn').addEventListener('click', function() {
+            const box = document.getElementById('memberCodeBig');
+            box.style.display = box.style.display === 'none' ? 'block' : 'none';
+            if (box.style.display === 'block') box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        // Muat status member saat halaman dibuka
+        loadMember();
+        updateMemberUI();
     </script>
 </body>
 </html>
